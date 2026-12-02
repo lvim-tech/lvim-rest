@@ -389,11 +389,7 @@ local function open_browser(url)
     -- Through the shared opener: `vim.ui.open` reports "no handler" by RETURNING `nil, err`, so a bare
     -- `pcall` status would claim the consent page opened when it did not — and the flow would then wait
     -- for a redirect the user never saw.
-    local ok_utils, utils = pcall(require, "lvim-utils.utils")
-    if ok_utils and type(utils.open_url) == "function" then
-        return (utils.open_url(url))
-    end
-    return false
+    return (require("lvim-utils.utils").open_url(url))
 end
 
 -- ── the grants ───────────────────────────────────────────────────────────────

@@ -73,13 +73,8 @@ function M.schema()
         merged = static
         return merged
     end
-    local ok_merge, utils = pcall(require, "lvim-utils.utils")
     local copy = vim.deepcopy(static)
-    if ok_merge and utils.merge then
-        utils.merge(copy, overrides)
-    else
-        copy = vim.tbl_deep_extend("force", copy, overrides)
-    end
+    require("lvim-utils.utils").merge(copy, overrides)
     merged = copy
     return merged
 end

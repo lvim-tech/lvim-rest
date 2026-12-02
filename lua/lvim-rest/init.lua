@@ -402,9 +402,8 @@ function M.setup(opts)
     -- The library panel is a PERSISTENT side panel, so its filetype goes in `panel_ft`: the cursor is
     -- hidden only while the panel is the CURRENT window, never globally — the code beside it keeps
     -- its cursor. Self-registration, so installing the plugin needs no edit to any central config.
-    pcall(function()
-        require("lvim-utils.cursor").register({ panel_ft = { "LvimRestLibrary" } })
-    end)
+    local cursor = require("lvim-utils.cursor")
+    pcall(cursor.register, { panel_ft = { "LvimRestLibrary" } })
 
     -- A `Set-Cookie` with no expiry asked to live for the session; an editor session is that session.
     if config.cookies.enabled then
