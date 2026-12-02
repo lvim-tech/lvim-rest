@@ -42,6 +42,11 @@ palette.
 
 ==============================================================================
 2. SETUP                                                    *lvim-rest-setup*
+
+Requires Neovim >= 0.12, lvim-ui and lvim-utils. Optional: lvim-keyring (secret
+vaulting), lvim-cmp (variable completion), sqlite.lua (history and library).
+lvim-pack installs and loads the required plugins by itself (from pack.lua);
+other plugin managers do not, so list them yourself.
 >lua
   require("lvim-rest").setup()
 <

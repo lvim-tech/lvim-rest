@@ -87,6 +87,7 @@ shared palette; every popup, picker and dock goes through the canonical lvim-ui 
 - Neovim ≥ 0.12 (what the lvim-ui dependency requires)
 - [lvim-utils](https://github.com/lvim-tech/lvim-utils), [lvim-ui](https://github.com/lvim-tech/lvim-ui)
 - `curl` on `PATH` (the fallback engine) — or build the Rust daemon (below)
+- Optional: [lvim-cmp](https://github.com/lvim-tech/lvim-cmp) (variable completion in `.http` buffers)
 - Optional: a Rust toolchain (build the daemon), `jq` (JSON `jq` filter), `xmllint` (XML format),
   [lvim-keyring](https://github.com/lvim-tech/lvim-keyring) (secret vaulting), `sqlite.lua` (history),
   the treesitter `http` / `graphql` grammars via [lvim-ts](https://github.com/lvim-tech/lvim-ts)
@@ -94,7 +95,9 @@ shared palette; every popup, picker and dock goes through the canonical lvim-ui 
 
 ## Installation
 
-Install with the lvim-tech installer, or with Neovim's native `vim.pack`:
+Install with the lvim-tech installer, or with Neovim's native `vim.pack`.
+[lvim-pack](https://github.com/lvim-tech/lvim-pack) installs and loads the required plugins by itself (from
+`pack.lua`); other plugin managers do not, so list them as below.
 
 ```lua
 vim.pack.add({

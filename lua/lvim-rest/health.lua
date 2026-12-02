@@ -2,13 +2,11 @@
 --
 -- Reports the execution engine (daemon presence/version + installer hint; the curl fallback is
 -- mandatory only for `backend = "curl"` / an unbuilt daemon under `"auto"`), the optional tools
--- (jq / xmllint) with a per-feature impact line, the sqlite request-library DB, lvim-keyring (all
--- secrets are vaulted — effectively required), the lvim-ts `http` grammar (highlight only), and the
+-- (jq / xmllint) with a per-feature impact line, the sqlite request-library DB, lvim-keyring (optional —
+-- secrets are vaulted through it), the lvim-ts `http` grammar (highlight only), and the
 -- optional lvim-cmp variable source.
 --
 ---@module "lvim-rest.health"
-
-local config = require("lvim-rest.config")
 
 local M = {}
 
@@ -30,6 +28,20 @@ end
 function M.check()
     local h = vim.health
     h.start("lvim-rest")
+
+    local missing = false
+    for _, dep in ipairs({ { "lvim-utils.utils", "lvim-utils" }, { "lvim-ui", "lvim-ui" } }) do
+        if pcall(require, dep[1]) then
+            h.ok(dep[2] .. " found")
+        else
+            missing = true
+            h.error(dep[2] .. " not found — it is required (install lvim-tech/" .. dep[2] .. ")")
+        end
+    end
+    if missing then
+        return
+    end
+    local config = require("lvim-rest.config")
 
     -- Backend engine.
     local engine = require("lvim-rest.backend").select()
