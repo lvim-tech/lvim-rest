@@ -517,7 +517,7 @@ library row is not duplicated — the editor panel's save key (`<localleader>s`)
 :LvimRest cancel          cancel in-flight requests
 :LvimRest inspect         show the fully resolved request (secrets masked)
 :LvimRest options [lay]   the request options form (|lvim-rest-options|); the
-                          optional token is float|area|bottom
+                          optional token is `float|area|bottom`
 :LvimRest env [name]      switch the active environment
 :LvimRest history         the request-history picker
 :LvimRest cookies         list the cookie jar (`clear` empties it)
