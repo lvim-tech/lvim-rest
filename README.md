@@ -84,7 +84,7 @@ shared palette; every popup, picker and dock goes through the canonical lvim-ui 
 
 ## Requirements
 
-- Neovim ≥ 0.12 (what the lvim-ui dependency requires)
+- Neovim ≥ 0.13 (what the lvim-ui dependency requires)
 - [lvim-utils](https://github.com/lvim-tech/lvim-utils), [lvim-ui](https://github.com/lvim-tech/lvim-ui)
 - `curl` on `PATH` (the fallback engine) — or build the Rust daemon (below)
 - Optional: [lvim-cmp](https://github.com/lvim-tech/lvim-cmp) (variable completion in `.http` buffers)
